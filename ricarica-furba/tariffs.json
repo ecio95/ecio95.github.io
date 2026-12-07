@@ -1,0 +1,2653 @@
+{
+ "updated": "2026-12-07",
+ "note": "Prezzi indicativi IVA inclusa. Il prezzo reale cambia per colonnina, orario e app usata: controllalo sempre nell'app prima di avviare la ricarica.",
+ "sources": [
+  "Enel On Your Way – tariffe e abbonamenti dal sito enel.it (consultato il 7 dicembre 2026)",
+  "Osservatorio prezzi delle tariffe di ricarica Adiconsum/TariffEV, tabelle di ottobre 2026 (prezzi app del gestore e migliori app italiane e straniere per rete)",
+  "Iper La grande i: 0,55 €/kWh (0,49 con Carta Vantaggi) – Missionline, febbraio 2026"
+ ],
+ "averages": {
+  "ac": 0.64,
+  "dc": 0.73,
+  "hpc": 0.82
+ },
+ "operators": [
+  {
+   "key": "enelx",
+   "name": "Enel X Way",
+   "match": [
+    "enel x",
+    "enelx",
+    "enel"
+   ],
+   "ac": 0.73,
+   "dc": 0.79,
+   "hpc": 0.82,
+   "night": {
+    "ac": 0.57,
+    "dc": 0.63,
+    "hpc": 0.82,
+    "label": "20:00–06:59",
+    "from": 20,
+    "to": 7
+   },
+   "own": {
+    "ac": [
+     0.73
+    ],
+    "dc": [
+     0.79
+    ],
+    "hpc": [
+     0.82
+    ]
+   },
+   "app": "Enel On Your Way",
+   "offers": {
+    "ac": [
+     {
+      "a": "a2a",
+      "p": 0.55
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.7
+     },
+     {
+      "a": "umbria",
+      "p": 0.7
+     },
+     {
+      "a": "evdc",
+      "p": 0.43,
+      "x": 0.48
+     },
+     {
+      "a": "electroverse",
+      "p": 0.52
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     }
+    ],
+    "dc": [
+     {
+      "a": "umbria",
+      "p": 0.7
+     },
+     {
+      "a": "irengo",
+      "p": 0.71
+     },
+     {
+      "a": "edison",
+      "p": 0.71
+     },
+     {
+      "a": "a2a",
+      "p": 0.72
+     },
+     {
+      "a": "evdc",
+      "p": 0.45,
+      "x": 0.67
+     },
+     {
+      "a": "electroverse",
+      "p": 0.55,
+      "x": 0.73
+     },
+     {
+      "a": "plugsurfing",
+      "p": 0.58,
+      "x": 0.78
+     }
+    ],
+    "hpc": [
+     {
+      "a": "umbria",
+      "p": 0.7
+     },
+     {
+      "a": "edison",
+      "p": 0.71
+     },
+     {
+      "a": "electrip",
+      "p": 0.73
+     },
+     {
+      "a": "evdc",
+      "p": 0.45,
+      "x": 0.67
+     },
+     {
+      "a": "plugsurfing",
+      "p": 0.58,
+      "x": 0.78
+     },
+     {
+      "a": "electroverse",
+      "p": 0.78
+     }
+    ]
+   },
+   "subs": "Plug&Go Super 4 €/mese (−0,05 €/kWh), Plug&Go Explorer 12 €/mese (−0,10 €/kWh): entrambi con prenotazioni illimitate. Abbonamenti a pacchetto: Urban 49 €/72 kWh, Traveler 79 €/120 kWh, Explorer 129 €/195 kWh (AC e DC).",
+   "book": {
+    "app": "enel",
+    "text": "Sì: con l'app Enel On Your Way prenoti la presa per un tempo prestabilito. Prenotazioni illimitate con Pay Per Use Premium (25 € l'anno) o con i piani Plug&Go Super (4 €/mese) ed Explorer (12 €/mese)."
+   },
+   "appId": "enel"
+  },
+  {
+   "key": "ewiva",
+   "name": "Ewiva",
+   "match": [
+    "ewiva"
+   ],
+   "ac": 0.73,
+   "dc": 0.79,
+   "hpc": 0.82,
+   "night": {
+    "ac": 0.57,
+    "dc": 0.63,
+    "hpc": 0.82,
+    "label": "20:00–06:59",
+    "from": 20,
+    "to": 7
+   },
+   "own": {
+    "ac": [
+     0.73
+    ],
+    "dc": [
+     0.79
+    ],
+    "hpc": [
+     0.82
+    ]
+   },
+   "app": "Enel On Your Way (stessi prezzi Enel)",
+   "offers": {
+    "dc": [
+     {
+      "a": "iplanet",
+      "p": 0.79,
+      "x": 0.89
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "a2a",
+      "p": 0.81
+     },
+     {
+      "a": "evdc",
+      "p": 0.67,
+      "x": 0.75
+     },
+     {
+      "a": "tesla",
+      "p": 0.74,
+      "x": 0.79
+     },
+     {
+      "a": "electroverse",
+      "p": 0.74,
+      "x": 0.79
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ],
+    "hpc": [
+     {
+      "a": "iplanet",
+      "p": 0.79,
+      "x": 0.89
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "a2a",
+      "p": 0.81
+     },
+     {
+      "a": "evdc",
+      "p": 0.67,
+      "x": 0.75
+     },
+     {
+      "a": "electroverse",
+      "p": 0.78
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "subs": "Su Ewiva valgono i prezzi e i piani Enel (Plug&Go Super 4 €/mese, Explorer 12 €/mese).",
+   "book": {
+    "app": "enel",
+    "text": "Sì: le colonnine Ewiva si prenotano dall'app Enel On Your Way (Premium 25 € l'anno, oppure Plug&Go Super o Explorer)."
+   },
+   "appId": "enel"
+  },
+  {
+   "key": "plenitude",
+   "name": "Plenitude (ex Be Charge)",
+   "match": [
+    "plenitude",
+    "be charge",
+    "becharge",
+    "be-charge"
+   ],
+   "ac": 0.65,
+   "dc": 0.85,
+   "hpc": 0.9,
+   "app": "Plenitude On The Road",
+   "own": {
+    "ac": [
+     0.65
+    ],
+    "dc": [
+     0.85
+    ],
+    "hpc": [
+     0.9
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "nextcharge",
+      "p": 0.55
+     },
+     {
+      "a": "a2a",
+      "p": 0.65
+     },
+     {
+      "a": "irengo",
+      "p": 0.65
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "evdc",
+      "p": 0.44,
+      "x": 0.47
+     },
+     {
+      "a": "electroverse",
+      "p": 0.51,
+      "x": 0.65
+     },
+     {
+      "a": "bump",
+      "p": 0.55,
+      "x": 0.69
+     }
+    ],
+    "dc": [
+     {
+      "a": "nextcharge",
+      "p": 0.71
+     },
+     {
+      "a": "a2a",
+      "p": 0.72
+     },
+     {
+      "a": "iplanet",
+      "p": 0.79
+     },
+     {
+      "a": "electroverse",
+      "p": 0.59
+     },
+     {
+      "a": "evdc",
+      "p": 0.58,
+      "x": 0.6
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "hpc": [
+     {
+      "a": "nextcharge",
+      "p": 0.73
+     },
+     {
+      "a": "a2a",
+      "p": 0.79
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.64
+     },
+     {
+      "a": "electroverse",
+      "p": 0.61
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ]
+   },
+   "book": {
+    "app": "plenitude",
+    "text": "Sì: con l'app Plenitude On The Road prenoti la colonnina e hai 30 minuti per arrivare. Finita la ricarica hai 60 minuti di sosta senza penali."
+   },
+   "appId": "plenitude"
+  },
+  {
+   "key": "a2a",
+   "name": "A2A E-moving",
+   "match": [
+    "a2a"
+   ],
+   "ac": 0.71,
+   "dc": 0.72,
+   "hpc": 0.83,
+   "own": {
+    "ac": [
+     0.65,
+     0.71
+    ],
+    "dc": [
+     0.72
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "mecharge",
+      "p": 0.68
+     },
+     {
+      "a": "iplanet",
+      "p": 0.69
+     },
+     {
+      "a": "esolutions",
+      "p": 0.7
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "iberdrola",
+      "p": 0.64
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "dc": [
+     {
+      "a": "iplanet",
+      "p": 0.79
+     },
+     {
+      "a": "repower",
+      "p": 0.84
+     },
+     {
+      "a": "enel",
+      "p": 0.84
+     },
+     {
+      "a": "edison",
+      "p": 0.84
+     },
+     {
+      "a": "esolutions",
+      "p": 0.7,
+      "s": 0.9
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "subs": "Pacchetti per clienti residenziali A2A: 200 kWh a 106 € (0,53 €/kWh), 100 kWh a 57 €, 40 kWh a 25 €.",
+   "appId": "a2a"
+  },
+  {
+   "key": "acea",
+   "name": "Acea",
+   "match": [
+    "acea"
+   ],
+   "ac": 0.69,
+   "dc": 0.69,
+   "hpc": 0.83,
+   "offers": {
+    "ac": [
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "iplanet",
+      "p": 0.59,
+      "x": 0.69
+     },
+     {
+      "a": "a2a",
+      "p": 0.69
+     },
+     {
+      "a": "evdc",
+      "p": 0.55,
+      "x": 0.62
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "maingau",
+      "p": 0.62
+     }
+    ],
+    "dc": [
+     {
+      "a": "a2a",
+      "p": 0.69
+     },
+     {
+      "a": "umbria",
+      "p": 0.7
+     },
+     {
+      "a": "evway",
+      "p": 0.72,
+      "s": 1
+     },
+     {
+      "a": "evdc",
+      "p": 0.55,
+      "x": 0.62
+     },
+     {
+      "a": "electroverse",
+      "p": 0.67
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ]
+   }
+  },
+  {
+   "key": "magis",
+   "name": "Magis",
+   "match": [
+    "magis"
+   ],
+   "ac": 0.69,
+   "dc": 0.75,
+   "hpc": 0.83
+  },
+  {
+   "key": "allego",
+   "name": "Allego",
+   "match": [
+    "allego"
+   ],
+   "ac": 0.72,
+   "dc": 0.85,
+   "hpc": 0.85
+  },
+  {
+   "key": "atlante",
+   "name": "Atlante",
+   "match": [
+    "atlante"
+   ],
+   "ac": 0.59,
+   "dc": 0.75,
+   "hpc": 0.79,
+   "own": {
+    "ac": [
+     0.59
+    ],
+    "dc": [
+     0.49,
+     0.75
+    ],
+    "hpc": [
+     0.49,
+     0.79
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "edison",
+      "p": 0.62
+     },
+     {
+      "a": "mynextmove",
+      "p": 0.62
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.65
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "stationE",
+      "p": 0.39,
+      "x": 0.75,
+      "s": 0.5
+     },
+     {
+      "a": "evdc",
+      "p": 0.48,
+      "x": 0.65
+     },
+     {
+      "a": "electra",
+      "p": 0.59
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     }
+    ],
+    "dc": [
+     {
+      "a": "wroom",
+      "p": 0.72,
+      "x": 0.94
+     },
+     {
+      "a": "iplanet",
+      "p": 0.79
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "evdc",
+      "p": 0.62,
+      "x": 0.69
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electra",
+      "p": 0.76
+     },
+     {
+      "a": "electroverse",
+      "p": 0.76
+     }
+    ],
+    "hpc": [
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "iplanet",
+      "p": 0.82
+     },
+     {
+      "a": "mecharge",
+      "p": 0.85
+     },
+     {
+      "a": "evdc",
+      "p": 0.65,
+      "x": 0.73
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electra",
+      "p": 0.76
+     }
+    ]
+   },
+   "subs": "Con la promo TariffEV (codice ATLANTEGO4) 0,49 €/kWh senza canone mensile.",
+   "appId": "atlante"
+  },
+  {
+   "key": "chargepoint",
+   "name": "ChargePoint",
+   "match": [
+    "chargepoint",
+    "charge point"
+   ],
+   "ac": 0.69,
+   "dc": 0.75,
+   "hpc": 0.83
+  },
+  {
+   "key": "duferco",
+   "name": "Duferco Energia",
+   "match": [
+    "duferco",
+    "d-mobility"
+   ],
+   "ac": 0.74,
+   "dc": 0.74,
+   "hpc": 0.79,
+   "own": {
+    "ac": [
+     0.46,
+     0.74
+    ],
+    "dc": [
+     0.52,
+     0.74
+    ],
+    "hpc": [
+     0.74,
+     0.79
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "nextcharge",
+      "p": 0.77,
+      "m": 0.01
+     },
+     {
+      "a": "irengo",
+      "p": 0.79
+     },
+     {
+      "a": "a2a",
+      "p": 0.81
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.67
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "dc": [
+     {
+      "a": "irengo",
+      "p": 0.79
+     },
+     {
+      "a": "a2a",
+      "p": 0.81
+     },
+     {
+      "a": "enel",
+      "p": 0.84
+     },
+     {
+      "a": "edison",
+      "p": 0.84
+     },
+     {
+      "a": "repower",
+      "p": 0.84
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.69
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electroverse",
+      "p": 0.73
+     }
+    ],
+    "hpc": [
+     {
+      "a": "nextcharge",
+      "p": 0.77
+     },
+     {
+      "a": "irengo",
+      "p": 0.79
+     },
+     {
+      "a": "a2a",
+      "p": 0.81
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.69
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electroverse",
+      "p": 0.73
+     }
+    ]
+   },
+   "appId": "duferco"
+  },
+  {
+   "key": "eon",
+   "name": "E.ON Drive",
+   "match": [
+    "e.on",
+    "eon drive",
+    "e-on"
+   ],
+   "ac": 0.72,
+   "dc": 0.75,
+   "hpc": 0.83
+  },
+  {
+   "key": "electra",
+   "name": "Electra",
+   "match": [
+    "electra"
+   ],
+   "ac": null,
+   "dc": 0.69,
+   "hpc": 0.69,
+   "tip": "Con l'app Electra e l'abbonamento Electra+ i prezzi sono più bassi di quelli via app Enel.",
+   "own": {
+    "dc": [
+     0.49,
+     0.69
+    ],
+    "hpc": [
+     0.49,
+     0.69
+    ]
+   },
+   "offers": {
+    "dc": [
+     {
+      "a": "atlante",
+      "p": 0.71
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.83
+     },
+     {
+      "a": "evdc",
+      "p": 0.65,
+      "x": 0.73
+     },
+     {
+      "a": "fastned",
+      "p": 0.71
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "hpc": [
+     {
+      "a": "atlante",
+      "p": 0.79
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.83
+     },
+     {
+      "a": "evdc",
+      "p": 0.65,
+      "x": 0.73
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "fastned",
+      "p": 0.79
+     }
+    ]
+   },
+   "subs": "Con la promo TariffEV (codice TARIFFEVABB) 0,49 €/kWh senza canone mensile.",
+   "appId": "electra"
+  },
+  {
+   "key": "electrip",
+   "name": "Electrip",
+   "match": [
+    "electrip"
+   ],
+   "ac": 0.6,
+   "dc": 0.65,
+   "hpc": 0.75,
+   "own": {
+    "ac": [
+     0.6
+    ],
+    "dc": [
+     0.65
+    ],
+    "hpc": [
+     0.75
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "iplanet",
+      "p": 0.65
+     },
+     {
+      "a": "edison",
+      "p": 0.65
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.77
+     },
+     {
+      "a": "monta",
+      "p": 0.59
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "evdc",
+      "p": 0.59,
+      "x": 0.66
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "dc": [
+     {
+      "a": "evway",
+      "p": 0.72,
+      "s": 1
+     },
+     {
+      "a": "a2a",
+      "p": 0.74
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.74
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "evdc",
+      "p": 0.45,
+      "x": 0.67
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electroverse",
+      "p": 0.79
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ],
+    "hpc": [
+     {
+      "a": "evway",
+      "p": 0.72,
+      "s": 1
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.77
+     },
+     {
+      "a": "a2a",
+      "p": 0.79
+     },
+     {
+      "a": "evdc",
+      "p": 0.69,
+      "x": 0.77
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "electroverse",
+      "p": 0.79
+     }
+    ]
+   },
+   "appId": "electrip"
+  },
+  {
+   "key": "emobitaly",
+   "name": "Emobitaly",
+   "match": [
+    "emobitaly"
+   ],
+   "ac": 0.95,
+   "dc": 0.91,
+   "hpc": 0.83,
+   "own": {
+    "ac": [
+     0.25,
+     0.95
+    ],
+    "dc": [
+     0.49,
+     0.91
+    ]
+   },
+   "ownStart": 0.5,
+   "offers": {
+    "ac": [
+     {
+      "a": "enel",
+      "p": 0.69
+     },
+     {
+      "a": "evway",
+      "p": 0.69
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.76
+     },
+     {
+      "a": "electroverse",
+      "p": 0.3,
+      "x": 0.96
+     },
+     {
+      "a": "maingau",
+      "p": 0.62
+     },
+     {
+      "a": "evdc",
+      "p": 0.65,
+      "x": 0.73
+     }
+    ],
+    "dc": [
+     {
+      "a": "nextcharge",
+      "p": 0.79,
+      "m": 0.01
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "enel",
+      "p": 0.84
+     },
+     {
+      "a": "evdc",
+      "p": 0.65,
+      "x": 0.73
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electroverse",
+      "p": 0.85,
+      "x": 0.89
+     }
+    ]
+   },
+   "appId": "emobitaly"
+  },
+  {
+   "key": "fortech",
+   "name": "Fortech",
+   "match": [
+    "fortech"
+   ],
+   "ac": 0.69,
+   "dc": 0.69,
+   "hpc": 0.85
+  },
+  {
+   "key": "freetox",
+   "name": "Free To X",
+   "match": [
+    "free to x",
+    "free2x",
+    "freetox",
+    "free-to-x"
+   ],
+   "ac": 0.5,
+   "dc": 0.65,
+   "hpc": 0.79,
+   "own": {
+    "ac": [
+     0.5
+    ],
+    "dc": [
+     0.65
+    ],
+    "hpc": [
+     0.79
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "nextcharge",
+      "p": 0.51
+     },
+     {
+      "a": "edison",
+      "p": 0.55
+     },
+     {
+      "a": "mynextmove",
+      "p": 0.59
+     },
+     {
+      "a": "electroverse",
+      "p": 0.48
+     },
+     {
+      "a": "evdc",
+      "p": 0.51,
+      "x": 0.57
+     },
+     {
+      "a": "stationE",
+      "p": 0.54,
+      "s": 0.5
+     }
+    ],
+    "dc": [
+     {
+      "a": "nextcharge",
+      "p": 0.66,
+      "x": 0.8
+     },
+     {
+      "a": "edison",
+      "p": 0.67
+     },
+     {
+      "a": "a2a",
+      "p": 0.72
+     },
+     {
+      "a": "evdc",
+      "p": 0.51,
+      "x": 0.57
+     },
+     {
+      "a": "electroverse",
+      "p": 0.62
+     },
+     {
+      "a": "stationE",
+      "p": 0.66,
+      "s": 0.5
+     }
+    ],
+    "hpc": [
+     {
+      "a": "a2a",
+      "p": 0.79
+     },
+     {
+      "a": "atlante",
+      "p": 0.79
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.81
+     },
+     {
+      "a": "evdc",
+      "p": 0.63,
+      "x": 0.71
+     },
+     {
+      "a": "electroverse",
+      "p": 0.77
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "subs": "Si può pagare anche con carta al POS della colonnina.",
+   "appId": "freetox"
+  },
+  {
+   "key": "hera",
+   "name": "Hera",
+   "match": [
+    "hera"
+   ],
+   "ac": 0.72,
+   "dc": 0.85,
+   "hpc": 0.83,
+   "own": {
+    "ac": [
+     0.72
+    ],
+    "dc": [
+     0.85
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "enel",
+      "p": 0.69
+     },
+     {
+      "a": "mecharge",
+      "p": 0.69
+     },
+     {
+      "a": "iplanet",
+      "p": 0.69
+     },
+     {
+      "a": "evway",
+      "p": 0.73,
+      "s": 1
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.67
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "dc": [
+     {
+      "a": "a2a",
+      "p": 0.75
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.78
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.67
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electroverse",
+      "p": 0.73
+     }
+    ]
+   },
+   "subs": "Mensile da 50 kWh a 30 € (0,60 €/kWh); il prezzo in app ha un canone di 2 € al mese.",
+   "appId": "hera"
+  },
+  {
+   "key": "ionity",
+   "name": "Ionity",
+   "match": [
+    "ionity"
+   ],
+   "ac": null,
+   "dc": 0.85,
+   "hpc": 0.87,
+   "own": {
+    "hpc": [
+     0.8,
+     0.87
+    ]
+   },
+   "offers": {
+    "hpc": [
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.89
+     },
+     {
+      "a": "atlante",
+      "p": 0.91
+     },
+     {
+      "a": "maingau",
+      "p": 0.62
+     },
+     {
+      "a": "evdc",
+      "p": 0.75,
+      "x": 0.84
+     },
+     {
+      "a": "electroverse",
+      "p": 0.8,
+      "x": 0.87
+     }
+    ]
+   },
+   "subs": "Abbonamenti IONITY: 0,48 €/kWh con 11,99 € al mese oppure 0,60 €/kWh con 5,99 € al mese.",
+   "appId": "ionity"
+  },
+  {
+   "key": "iplanet",
+   "name": "IPlanet",
+   "match": [
+    "iplanet",
+    "i-planet"
+   ],
+   "ac": 0.6,
+   "dc": 0.74,
+   "hpc": 0.74,
+   "own": {
+    "ac": [
+     0.35,
+     0.6
+    ],
+    "dc": [
+     0.35,
+     0.74
+    ],
+    "hpc": [
+     0.35,
+     0.74
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "nextcharge",
+      "p": 0.55
+     },
+     {
+      "a": "evway",
+      "p": 0.59
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "evdc",
+      "p": 0.5,
+      "x": 0.56
+     },
+     {
+      "a": "esolutions",
+      "p": 0.51,
+      "s": 0.9
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     }
+    ],
+    "dc": [
+     {
+      "a": "edison",
+      "p": 0.67
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.79
+     },
+     {
+      "a": "enel",
+      "p": 0.92
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.67
+     },
+     {
+      "a": "esolutions",
+      "p": 0.7,
+      "s": 0.9
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "hpc": [
+     {
+      "a": "edison",
+      "p": 0.67
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.85
+     },
+     {
+      "a": "mecharge",
+      "p": 0.85
+     },
+     {
+      "a": "evdc",
+      "p": 0.6,
+      "x": 0.67
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "electroverse",
+      "p": 0.83
+     }
+    ]
+   },
+   "subs": "IPlanet 100: 100 kWh a 59 € al mese; OPEN 100: 100 kWh a 62 €; IPlanet PLUS 9,99 € al mese con il 30% di sconto.",
+   "appId": "iplanet"
+  },
+  {
+   "key": "neogy",
+   "name": "Neogy",
+   "match": [
+    "neogy",
+    "alperia"
+   ],
+   "ac": 0.65,
+   "dc": 0.79,
+   "hpc": 0.98,
+   "own": {
+    "ac": [
+     0.45,
+     0.65
+    ],
+    "dc": [
+     0.55,
+     0.79
+    ],
+    "hpc": [
+     0.55,
+     0.98
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "alperia",
+      "p": 0.45
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "enel",
+      "p": 0.69
+     },
+     {
+      "a": "iplanet",
+      "p": 0.69
+     },
+     {
+      "a": "evdc",
+      "p": 0.55,
+      "x": 0.62
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "electroverse",
+      "p": 0.67
+     }
+    ],
+    "dc": [
+     {
+      "a": "a2a",
+      "p": 0.69,
+      "x": 0.84
+     },
+     {
+      "a": "iplanet",
+      "p": 0.79
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "evdc",
+      "p": 0.8,
+      "x": 0.9
+     },
+     {
+      "a": "maingau",
+      "p": 0.82
+     }
+    ],
+    "hpc": [
+     {
+      "a": "a2a",
+      "p": 0.72,
+      "x": 0.86
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "iplanet",
+      "p": 0.89
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "evdc",
+      "p": 0.8,
+      "x": 0.9
+     },
+     {
+      "a": "maingau",
+      "p": 0.82
+     }
+    ]
+   },
+   "appId": "alperia"
+  },
+  {
+   "key": "oncharge",
+   "name": "On Electric Charge",
+   "match": [
+    "on charge",
+    "on electric",
+    "oncharge"
+   ],
+   "ac": 0.65,
+   "dc": 0.95,
+   "hpc": 1,
+   "own": {
+    "ac": [
+     0.65
+    ],
+    "dc": [
+     0.95
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "enel",
+      "p": 0.69
+     },
+     {
+      "a": "iplanet",
+      "p": 0.69
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.7
+     },
+     {
+      "a": "evdc",
+      "p": 0.54,
+      "x": 1
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "maingau",
+      "p": 0.62
+     }
+    ],
+    "dc": [
+     {
+      "a": "iplanet",
+      "p": 0.79
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "enel",
+      "p": 0.84
+     },
+     {
+      "a": "evdc",
+      "p": 0.65,
+      "x": 1
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "subs": "Sconti del 10%, 20% o 30% con abbonamento da 4,90, 9,90 o 14,90 € al mese.",
+   "appId": "oncharge"
+  },
+  {
+   "key": "powy",
+   "name": "Thef Charging / Powy",
+   "match": [
+    "powy",
+    "thef",
+    "thef charging"
+   ],
+   "ac": 0.72,
+   "dc": 0.97,
+   "hpc": 1,
+   "own": {
+    "ac": [
+     0.55,
+     0.72
+    ],
+    "dc": [
+     0.69,
+     0.97
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "repower",
+      "p": 0.6
+     },
+     {
+      "a": "umbria",
+      "p": 0.65
+     },
+     {
+      "a": "evway",
+      "p": 0.67
+     },
+     {
+      "a": "evdc",
+      "p": 0.58,
+      "x": 0.65
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "dc": [
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "evway",
+      "p": 0.88,
+      "s": 1
+     },
+     {
+      "a": "duferco",
+      "p": 0.89
+     },
+     {
+      "a": "evdc",
+      "p": 0.72,
+      "x": 0.84
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "electroverse",
+      "p": 0.91
+     }
+    ]
+   },
+   "appId": "powy"
+  },
+  {
+   "key": "repower",
+   "name": "Repower",
+   "match": [
+    "repower"
+   ],
+   "ac": 0.66,
+   "dc": 0.69,
+   "hpc": 0.83,
+   "own": {
+    "ac": [
+     0.66
+    ]
+   },
+   "offers": {
+    "ac": [
+     {
+      "a": "plenitude",
+      "p": 0.68
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.7
+     },
+     {
+      "a": "beagleplug",
+      "p": 0.72
+     },
+     {
+      "a": "evdc",
+      "p": 0.53,
+      "x": 0.59
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "electroverse",
+      "p": 0.65
+     }
+    ]
+   },
+   "appId": "repower"
+  },
+  {
+   "key": "rev",
+   "name": "R-ev",
+   "match": [
+    "r-ev",
+    "rev "
+   ],
+   "ac": 0.65,
+   "dc": 0.69,
+   "hpc": 0.83
+  },
+  {
+   "key": "route220",
+   "name": "EvWay / Route220",
+   "match": [
+    "route220",
+    "route 220",
+    "evway",
+    "ev way"
+   ],
+   "ac": 0.73,
+   "dc": 0.8,
+   "hpc": 0.91,
+   "own": {
+    "ac": [
+     0.35,
+     0.73
+    ]
+   },
+   "ownStart": 1,
+   "offers": {
+    "ac": [
+     {
+      "a": "nextcharge",
+      "p": 0.35,
+      "x": 0.72
+     },
+     {
+      "a": "beagleplug",
+      "p": 0.34,
+      "x": 0.78
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "electromaps",
+      "p": 0.38,
+      "x": 0.72
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ]
+   },
+   "appId": "evway"
+  },
+  {
+   "key": "virta",
+   "name": "Virta",
+   "match": [
+    "virta"
+   ],
+   "ac": 1.36,
+   "dc": 1.37,
+   "hpc": 1.38
+  },
+  {
+   "key": "volvo",
+   "name": "Volvo Charging",
+   "match": [
+    "volvo"
+   ],
+   "ac": 0.87,
+   "dc": 0.89,
+   "hpc": 0.89
+  },
+  {
+   "key": "iper",
+   "name": "Iper La grande i",
+   "match": [
+    "la grande i",
+    "iper"
+   ],
+   "ac": 0.55,
+   "dc": null,
+   "hpc": null,
+   "tip": "0,49 €/kWh con Carta Vantaggi.",
+   "compare": false
+  },
+  {
+   "key": "tesla",
+   "name": "Tesla Supercharger",
+   "match": [
+    "tesla"
+   ],
+   "ac": null,
+   "dc": null,
+   "hpc": 0.74,
+   "tip": "Prezzo variabile per sito e orario (0,44–0,74 €/kWh per le auto non Tesla): controllalo nell'app Tesla.",
+   "own": {
+    "hpc": [
+     0.44,
+     0.74
+    ]
+   },
+   "subs": "Auto non Tesla: con l'abbonamento da 9,90 € al mese (o 100 € l'anno) paghi come i proprietari Tesla (0,26–0,60 €/kWh secondo sito e orario). Non si paga con altre app.",
+   "book": {
+    "app": "tesla",
+    "text": "No: ai Supercharger non si prenota, si arriva e si carica.",
+    "no": true
+   },
+   "appId": "tesla",
+   "compare": false
+  },
+  {
+   "key": "edison",
+   "name": "Edison",
+   "match": [
+    "edison",
+    "edison next"
+   ],
+   "own": {
+    "ac": [
+     0.6
+    ],
+    "dc": [
+     0.89
+    ],
+    "hpc": [
+     0.89
+    ]
+   },
+   "ac": 0.6,
+   "dc": 0.89,
+   "hpc": 0.89,
+   "offers": {
+    "ac": [
+     {
+      "a": "plenitude",
+      "p": 0.62
+     },
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "beagleplug",
+      "p": 0.66,
+      "m": 0.01
+     },
+     {
+      "a": "evdc",
+      "p": 0.49,
+      "x": 0.55
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "dc": [
+     {
+      "a": "evway",
+      "p": 0.39
+     },
+     {
+      "a": "beagleplug",
+      "p": 0.71,
+      "x": 0.93
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "evdc",
+      "p": 0.62,
+      "x": 0.69
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electroverse",
+      "p": 0.76
+     }
+    ],
+    "hpc": [
+     {
+      "a": "evway",
+      "p": 0.39
+     },
+     {
+      "a": "beagleplug",
+      "p": 0.71,
+      "x": 0.93
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electroverse",
+      "p": 0.76
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "appId": "edison"
+  },
+  {
+   "key": "fastway",
+   "name": "Fastway",
+   "match": [
+    "fastway"
+   ],
+   "own": {
+    "ac": [
+     0.69
+    ],
+    "dc": [
+     0.88
+    ]
+   },
+   "ac": 0.69,
+   "dc": 0.88,
+   "offers": {
+    "ac": [
+     {
+      "a": "repower",
+      "p": 0.66
+     },
+     {
+      "a": "enel",
+      "p": 0.67
+     },
+     {
+      "a": "beagleplug",
+      "p": 0.68,
+      "m": 0.01
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "electroverse",
+      "p": 0.62
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     }
+    ],
+    "dc": [
+     {
+      "a": "beagleplug",
+      "p": 0.75,
+      "m": 0.01
+     },
+     {
+      "a": "repower",
+      "p": 0.8
+     },
+     {
+      "a": "duferco",
+      "p": 0.89
+     },
+     {
+      "a": "electroverse",
+      "p": 0.68
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "appId": "fastway",
+   "hpc": null
+  },
+  {
+   "key": "porsche",
+   "name": "Porsche Destination / Charging",
+   "match": [
+    "porsche"
+   ],
+   "own": {
+    "ac": [
+     0.69
+    ],
+    "dc": [
+     0.89
+    ],
+    "hpc": [
+     0.89
+    ]
+   },
+   "ac": 0.69,
+   "dc": 0.89,
+   "hpc": 0.89,
+   "offers": {
+    "ac": [
+     {
+      "a": "mecharge",
+      "p": 0.68
+     },
+     {
+      "a": "duferco",
+      "p": 0.79
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.98
+     },
+     {
+      "a": "evdc",
+      "p": 0.55,
+      "x": 0.62
+     },
+     {
+      "a": "aral",
+      "p": 0.59
+     },
+     {
+      "a": "iberdrola",
+      "p": 0.64
+     }
+    ],
+    "dc": [
+     {
+      "a": "mecharge",
+      "p": 0.89
+     },
+     {
+      "a": "enbw",
+      "p": 0.69
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "iberdrola",
+      "p": 0.89
+     }
+    ],
+    "hpc": [
+     {
+      "a": "mecharge",
+      "p": 0.85
+     },
+     {
+      "a": "duferco",
+      "p": 0.98
+     },
+     {
+      "a": "nextcharge",
+      "p": 1.22
+     },
+     {
+      "a": "enbw",
+      "p": 0.69
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "iberdrola",
+      "p": 0.89
+     }
+    ]
+   },
+   "appId": "porsche"
+  },
+  {
+   "key": "viafast",
+   "name": "Viafast",
+   "match": [
+    "viafast"
+   ],
+   "own": {
+    "dc": [
+     0.79
+    ]
+   },
+   "dc": 0.79,
+   "offers": {
+    "dc": [
+     {
+      "a": "mecharge",
+      "p": 0.82,
+      "s": 0.67
+     },
+     {
+      "a": "enel",
+      "p": 0.83
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.83,
+      "s": 0.73
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     },
+     {
+      "a": "electroverse",
+      "p": 0.81
+     },
+     {
+      "a": "elli",
+      "p": 0.83,
+      "s": 0.39
+     }
+    ]
+   },
+   "appId": "viafast",
+   "ac": null,
+   "hpc": null
+  },
+  {
+   "key": "smatrics",
+   "name": "SMATRICS EnBW",
+   "match": [
+    "smatrics",
+    "enbw"
+   ],
+   "own": {
+    "hpc": [
+     0.56
+    ]
+   },
+   "hpc": 0.56,
+   "offers": {
+    "hpc": [
+     {
+      "a": "nextcharge",
+      "p": 0.83
+     },
+     {
+      "a": "plenitude",
+      "p": 0.9
+     },
+     {
+      "a": "smatrics",
+      "p": 0.65
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "electra",
+      "p": 0.79
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "subs": "Abbonamenti: 0,46 €/kWh con 5,99 € al mese oppure 0,39 €/kWh con 11,99 € al mese.",
+   "appId": "smatrics",
+   "ac": null,
+   "dc": null
+  },
+  {
+   "key": "fastned",
+   "name": "Fastned",
+   "match": [
+    "fastned"
+   ],
+   "own": {
+    "hpc": [
+     0.74
+    ]
+   },
+   "hpc": 0.74,
+   "offers": {
+    "hpc": [
+     {
+      "a": "atlante",
+      "p": 0.83
+     },
+     {
+      "a": "plenitude",
+      "p": 0.85
+     },
+     {
+      "a": "nextcharge",
+      "p": 0.87
+     },
+     {
+      "a": "freshmile",
+      "p": 0.7
+     },
+     {
+      "a": "maingau",
+      "p": 0.72
+     },
+     {
+      "a": "aral",
+      "p": 0.79
+     }
+    ]
+   },
+   "subs": "Abbonamento: 0,62 €/kWh con 11,99 € al mese.",
+   "appId": "fastned",
+   "ac": null,
+   "dc": null
+  },
+  {
+   "key": "uattzy",
+   "name": "Uattzy (GasGas, E-Shore, Enermia)",
+   "match": [
+    "uattzy",
+    "gasgas",
+    "gas gas",
+    "e-shore",
+    "eshore",
+    "enermia"
+   ],
+   "own": {
+    "ac": [
+     0.4,
+     0.57
+    ]
+   },
+   "ac": 0.57,
+   "ownStart": 0.5,
+   "offers": {
+    "ac": [
+     {
+      "a": "nextcharge",
+      "p": 0.75,
+      "x": 0.99
+     },
+     {
+      "a": "freshmile",
+      "p": 0.25,
+      "m": 0.05
+     },
+     {
+      "a": "electromaps",
+      "p": 0.6
+     }
+    ]
+   },
+   "appId": "uattzy",
+   "dc": null,
+   "hpc": null
+  }
+ ],
+ "plans": [
+  {
+   "key": "enel_super",
+   "name": "Enel – Plug&Go Super",
+   "fee": 4,
+   "discount": 0.05,
+   "base": "enelx",
+   "book": true,
+   "desc": "4 €/mese: −0,05 €/kWh sulle colonnine Enel ed Ewiva e prenotazioni illimitate."
+  },
+  {
+   "key": "enel_explorer",
+   "name": "Enel – Plug&Go Explorer",
+   "fee": 12,
+   "discount": 0.1,
+   "base": "enelx",
+   "book": true,
+   "desc": "12 €/mese: −0,10 €/kWh sulle colonnine Enel ed Ewiva e prenotazioni illimitate."
+  },
+  {
+   "key": "ionity_power",
+   "name": "IONITY – abbonamento 11,99 €",
+   "fee": 11.99,
+   "prices": {
+    "hpc": 0.48
+   },
+   "base": "ionity",
+   "desc": "0,48 €/kWh sulle colonnine IONITY."
+  },
+  {
+   "key": "ionity_motion",
+   "name": "IONITY – abbonamento 5,99 €",
+   "fee": 5.99,
+   "prices": {
+    "hpc": 0.6
+   },
+   "base": "ionity",
+   "desc": "0,60 €/kWh sulle colonnine IONITY."
+  }
+ ],
+ "apps": {
+  "enel": {
+   "name": "Enel On Your Way",
+   "pkg": "com.enel.mobile.recharge2",
+   "kind": "it",
+   "book": true
+  },
+  "plenitude": {
+   "name": "Plenitude On The Road",
+   "pkg": "com.bepower.BeCharge",
+   "kind": "it",
+   "book": true
+  },
+  "evdc": {
+   "name": "EVDC",
+   "pkg": "com.network.evdc.app",
+   "kind": "estera",
+   "note": "App straniera: nelle tabelle Adiconsum è spesso la più economica sulle reti italiane. Paghi con carta."
+  },
+  "electroverse": {
+   "name": "Octopus Electroverse",
+   "pkg": "energy.octopus.electricjuice.android",
+   "kind": "estera",
+   "note": "App e tessera di Octopus Energy, senza canone: funziona su quasi tutte le reti."
+  },
+  "aral": {
+   "name": "Aral pulse",
+   "pkg": "com.aml.evapp.aral",
+   "kind": "estera",
+   "note": "App di bp: prezzo fisso su molte reti italiane (0,59 €/kWh AC, 0,79 €/kWh DC)."
+  },
+  "maingau": {
+   "name": "MAINGAU Autostrom",
+   "pkg": "de.chargecloud.maingau",
+   "kind": "estera",
+   "note": "App tedesca con prezzo fisso (0,62 €/kWh AC, 0,72 €/kWh DC) e addebito mensile."
+  },
+  "tesla": {
+   "name": "Tesla",
+   "pkg": "com.teslamotors.tesla",
+   "kind": "estera"
+  },
+  "bump": {
+   "name": "Bump",
+   "q": "Bump EV charging",
+   "kind": "estera"
+  },
+  "plugsurfing": {
+   "name": "Plugsurfing",
+   "q": "Plugsurfing",
+   "kind": "estera"
+  },
+  "stationE": {
+   "name": "Station-E",
+   "q": "Station-E",
+   "kind": "estera"
+  },
+  "monta": {
+   "name": "Monta",
+   "q": "Monta EV charging",
+   "kind": "estera"
+  },
+  "freshmile": {
+   "name": "Freshmile",
+   "q": "Freshmile",
+   "kind": "estera"
+  },
+  "electromaps": {
+   "name": "Electromaps",
+   "q": "Electromaps",
+   "kind": "estera"
+  },
+  "iberdrola": {
+   "name": "Iberdrola",
+   "q": "Iberdrola ricarica",
+   "kind": "estera"
+  },
+  "enbw": {
+   "name": "EnBW mobility+",
+   "q": "EnBW mobility+",
+   "kind": "estera"
+  },
+  "fastned": {
+   "name": "Fastned",
+   "q": "Fastned",
+   "kind": "estera"
+  },
+  "elli": {
+   "name": "Elli",
+   "q": "Elli charging",
+   "kind": "estera"
+  },
+  "smatrics": {
+   "name": "SMATRICS",
+   "q": "SMATRICS",
+   "kind": "estera"
+  },
+  "esolutions": {
+   "name": "eSolutions",
+   "q": "eSolutions charging",
+   "kind": "estera"
+  },
+  "nextcharge": {
+   "name": "Nextcharge",
+   "q": "Nextcharge",
+   "kind": "it"
+  },
+  "a2a": {
+   "name": "A2A E-moving",
+   "q": "A2A E-moving",
+   "kind": "it"
+  },
+  "irengo": {
+   "name": "IrenGo",
+   "q": "IrenGo",
+   "kind": "it"
+  },
+  "repower": {
+   "name": "Repower",
+   "q": "Repower ricarica auto",
+   "kind": "it"
+  },
+  "iplanet": {
+   "name": "IPlanet",
+   "q": "IPlanet ricarica",
+   "kind": "it"
+  },
+  "mecharge": {
+   "name": "MeCharge",
+   "q": "MeCharge",
+   "kind": "it"
+  },
+  "umbria": {
+   "name": "Umbria Energy",
+   "q": "Umbria Energy mobilità elettrica",
+   "kind": "it"
+  },
+  "evway": {
+   "name": "EvWay",
+   "q": "EvWay",
+   "kind": "it"
+  },
+  "edison": {
+   "name": "Edison",
+   "q": "Edison ricarica auto elettrica",
+   "kind": "it"
+  },
+  "mynextmove": {
+   "name": "My Next Move",
+   "q": "My Next Move ricarica",
+   "kind": "it"
+  },
+  "beagleplug": {
+   "name": "Beagleplug",
+   "q": "Beagleplug",
+   "kind": "it"
+  },
+  "wroom": {
+   "name": "Wroom",
+   "q": "Wroom ricarica",
+   "kind": "it"
+  },
+  "alperia": {
+   "name": "Alperia / Neogy",
+   "q": "Neogy ricarica",
+   "kind": "it"
+  },
+  "duferco": {
+   "name": "D-Mobility (Duferco)",
+   "q": "D-Mobility Duferco",
+   "kind": "it"
+  },
+  "atlante": {
+   "name": "Atlante",
+   "q": "Atlante ricarica",
+   "kind": "it"
+  },
+  "freetox": {
+   "name": "Free To X",
+   "q": "Free To X",
+   "kind": "it"
+  },
+  "ionity": {
+   "name": "IONITY",
+   "q": "IONITY",
+   "kind": "estera"
+  },
+  "electra": {
+   "name": "Electra",
+   "q": "Electra ricarica veloce",
+   "kind": "estera"
+  },
+  "hera": {
+   "name": "Hera",
+   "q": "Hera ricarica auto",
+   "kind": "it"
+  },
+  "oncharge": {
+   "name": "On Electric Charge",
+   "q": "On Electric Charge",
+   "kind": "it"
+  },
+  "emobitaly": {
+   "name": "Emobitaly",
+   "q": "Emobitaly",
+   "kind": "it"
+  },
+  "powy": {
+   "name": "Powy",
+   "q": "Powy ricarica",
+   "kind": "it"
+  },
+  "electrip": {
+   "name": "Electrip",
+   "q": "Electrip",
+   "kind": "it"
+  },
+  "porsche": {
+   "name": "Porsche Charging",
+   "q": "Porsche charging",
+   "kind": "estera"
+  },
+  "fastway": {
+   "name": "Fastway",
+   "q": "Fastway ricarica",
+   "kind": "it"
+  },
+  "viafast": {
+   "name": "Viafast",
+   "q": "Viafast",
+   "kind": "it"
+  },
+  "uattzy": {
+   "name": "Uattzy",
+   "q": "Uattzy",
+   "kind": "it"
+  },
+  "telepass": {
+   "name": "Telepass",
+   "q": "Telepass",
+   "kind": "it"
+  }
+ },
+ "pricesFrom": {
+  "enel": "2026-12-07",
+  "adiconsum": "2026-10"
+ },
+ "schema": 2
+}

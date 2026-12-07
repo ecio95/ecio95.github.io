@@ -1,0 +1,44 @@
+# Ricarica Furba: controlla ogni giorno i prezzi delle colonnine sui siti ufficiali
+# e aggiorna ricarica-furba/tariffs.json, che l'app scarica da sola ogni 12 ore.
+name: Ricarica Furba - prezzi
+
+on:
+  schedule:
+    - cron: '23 3 * * *'   # tutti i giorni verso le 4:23 (ora italiana d'inverno)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: ricarica-furba-prezzi
+  cancel-in-progress: false
+
+jobs:
+  prezzi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Controlla i prezzi sui siti ufficiali
+        run: node .github/scripts/ricarica-furba-prezzi.mjs
+
+      - name: Pubblica se qualcosa è cambiato
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if git diff --quiet -- ricarica-furba && [ -z "$(git ls-files --others --exclude-standard ricarica-furba)" ]; then
+            echo "Nessun cambiamento da pubblicare"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ricarica-furba
+          git commit -m "Ricarica Furba: prezzi controllati il $(TZ=Europe/Rome date +%F)"
+          git push
+          # chiede a GitHub Pages di ripubblicare subito il sito (se non serve, non fa danni)
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/pages/builds" || true
