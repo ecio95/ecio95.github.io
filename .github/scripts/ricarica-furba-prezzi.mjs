@@ -10,9 +10,8 @@
 //   non scrive mai valori dubbi (ogni prezzo passa un controllo di plausibilità);
 // - "updated" (e il contatore "rev") cambiano solo quando cambia davvero un prezzo, così
 //   l'app scarica il file solo quando serve;
-// - status.json registra l'esito di ogni controllo (riscritto quando cambia qualcosa
-//   o almeno una volta a settimana, così il repository resta attivo e GitHub non
-//   sospende l'attività pianificata).
+// - status.json registra ogni giorno l'esito del controllo (così si vede che è girato, e il
+//   repository resta attivo: GitHub sospende le attività pianificate dei repository fermi da 60 giorni).
 //
 // Prove senza rete: RF_TARIFFS=<file> RF_STATUS=<file> RF_ENEL_HTML=<pagina salvata> node ricarica-furba-prezzi.mjs
 
@@ -167,13 +166,8 @@ async function main() {
   validate(t);
   if (pricesChanged) fs.writeFileSync(FILE, JSON.stringify(t, null, 1) + '\n');
 
-  let old = null;
-  try { old = JSON.parse(fs.readFileSync(STATUS, 'utf8')); } catch (e) { /* primo giro */ }
-  const status = { checked: day, updated: t.updated, sources };
-  const stale = !old || !old.checked || (Date.parse(day) - Date.parse(old.checked)) >= 7 * 864e5;
-  if (pricesChanged || stale || !same(old.sources, sources) || old.updated !== t.updated) {
-    fs.writeFileSync(STATUS, JSON.stringify(status, null, 1) + '\n');
-  }
+  // scritto ogni giorno: fa vedere che il controllo è girato e tiene attivo il repository
+  fs.writeFileSync(STATUS, JSON.stringify({ checked: day, updated: t.updated, sources }, null, 1) + '\n');
   console.log(pricesChanged ? 'Prezzi cambiati: tariffs.json aggiornato al ' + day : 'Nessun prezzo cambiato');
 }
 
