@@ -22,6 +22,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Strumento per leggere i PDF
+        run: command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+
       - name: Controlla i prezzi sui siti ufficiali
         run: node .github/scripts/ricarica-furba-prezzi.mjs
 
