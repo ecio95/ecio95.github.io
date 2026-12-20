@@ -13,7 +13,8 @@
 // - status.json registra ogni giorno l'esito del controllo (così si vede che è girato, e il
 //   repository resta attivo: GitHub sospende le attività pianificate dei repository fermi da 60 giorni).
 //
-// Prove senza rete: RF_TARIFFS=<file> RF_STATUS=<file> RF_ENEL_HTML=<pagina salvata> RF_ENEL_PDF=<pdf salvato> node ricarica-furba-prezzi.mjs
+// Prove senza rete: RF_TARIFFS=<file> RF_STATUS=<file> RF_ENEL_HTML=<pagina salvata> RF_ENEL_PDF=<pdf salvato>
+//   RF_IONITY_HTML=<pagina salvata> node ricarica-furba-prezzi.mjs
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -181,6 +182,67 @@ function applyEnelRoaming(t, rows) {
   return { changed, unknown };
 }
 
+// ---------------------------------------------------------------- IONITY
+// La home italiana di ionity.eu contiene, per ogni paese, una scheda con i prezzi scritti in
+// attributi (<div go-kwh-price="parent">0.80 €/kWh</div>, ...): leggo quella dell'Italia.
+const IONITY_URL = 'https://www.ionity.eu/it';
+
+function parseIonity(html) {
+  const s = String(html || '');
+  let i = -1;
+  for (const m of s.matchAll(/>\s*Italia\s*<\/div>/g)) {
+    if (/="parent"/.test(s.slice(m.index, m.index + 400))) { i = m.index; break; }
+  }
+  if (i < 0) return null;
+  const next = s.indexOf('w-dyn-item', i + 10);
+  const block = s.slice(i, next > i ? next : i + 8000);
+  const v = {};
+  for (const m of block.matchAll(/<div\s+([a-z-]+)="parent"[^>]*>\s*([^<]*?)\s*<\/div>/g)) if (!(m[1] in v)) v[m[1]] = m[2];
+  const kwh = k => { const m = /(\d+[.,]\d+)\s*€\s*\/\s*kWh/.exec(v[k] || ''); return m ? num(m[1]) : null; };
+  const eur = k => { const m = /€\s*(\d+(?:[.,]\d+)?)/.exec(v[k] || ''); return m ? num(m[1]) : null; };
+  const out = {
+    go: kwh('go-kwh-price'),
+    direct: kwh('direct-kwh-price'),
+    power: ['power-kwh-price', 'power-annual-kwh-price', 'power-monthly-kwh-price'].map(kwh).filter(x => x > 0),
+    motion: ['motion-kwh-price', 'motion-annual-kwh-price', 'motion-monthly-kwh-price'].map(kwh).filter(x => x > 0),
+    powerMonth: eur('power-monthly-price'),
+    powerYear: eur('power-annual-discount-price') || eur('power-annual-price'),
+    motionMonth: eur('motion-monthly-price'),
+    motionYear: eur('motion-annual-discount-price') || eur('motion-annual-price'),
+    idle: plainText(v['blocking-fee-text'] || '').trim(),
+  };
+  const ok = x => x > 0.2 && x < 1.8;
+  const fee = x => x > 0 && x < 300;
+  if (!ok(out.go) || !ok(out.direct) || !out.power.length || !out.power.every(ok) || !out.motion.length || !out.motion.every(ok)) return null;
+  if (![out.powerMonth, out.powerYear, out.motionMonth, out.motionYear].every(fee)) return null;
+  // tariffa di sosta: "da 0,10 EUR/min dopo i primi 60 minuti ... tra le 6:00 e le 22:00; massimo 50 EUR"
+  const per = /(\d+[.,]\d+)\s*(?:EUR|€)\s*\/\s*min/i.exec(out.idle), after = /dopo i primi\s+(\d+)\s+minuti/i.exec(out.idle);
+  if (per && after) {
+    const win = /tra le\s+(\d{1,2})[:.]\d{2}\s+e le\s+(\d{1,2})[:.]\d{2}/i.exec(out.idle), max = /massimo\s+(\d+(?:[.,]\d+)?)\s*(?:EUR|€)/i.exec(out.idle);
+    out.idleFee = { perMin: num(per[1]), after: +after[1] };
+    if (win) { out.idleFee.from = +win[1]; out.idleFee.to = +win[2]; }
+    if (max) out.idleFee.max = num(max[1]);
+    if (!(out.idleFee.perMin > 0 && out.idleFee.perMin < 2 && out.idleFee.after >= 0 && out.idleFee.after < 600)) delete out.idleFee;
+  }
+  return out;
+}
+
+function applyIonity(t, x) {
+  const op = t.operators.find(o => o.key === 'ionity');
+  if (!op) return false;
+  let changed = false;
+  // prezzo di riferimento: con l'app IONITY senza abbonamento (come per gli altri operatori)
+  changed = put(op, 'hpc', x.go) || changed;
+  changed = put(op, 'dc', x.go) || changed;
+  changed = put(op, 'own', Object.assign({}, op.own, { hpc: [x.go, x.direct] })) || changed;
+  const subs = 'IONITY senza abbonamento: ' + euro(x.go) + ' €/kWh con l\'app, ' + euro(x.direct) + ' €/kWh pagando con la carta alla colonnina. ' +
+    'Abbonamenti: Power da ' + euro(Math.min(...x.power)) + ' €/kWh (' + euro(x.powerMonth) + ' €/mese o ' + euro(x.powerYear) + ' €/anno), ' +
+    'Motion da ' + euro(Math.min(...x.motion)) + ' €/kWh (' + euro(x.motionMonth) + ' €/mese o ' + euro(x.motionYear) + ' €/anno).';
+  changed = put(op, 'subs', subs) || changed;
+  if (x.idleFee) changed = put(op, 'idleFee', x.idleFee) || changed;
+  return changed;
+}
+
 // ---------------------------------------------------------------- elenco dei lettori
 // Per aggiungere un operatore: un oggetto { key, label, run(t) } che legge una pagina
 // pubblica, controlla che i valori siano plausibili e ritorna true se ha cambiato prezzi.
@@ -208,6 +270,16 @@ const READERS = [
       return { changed, date };
     },
   },
+  {
+    key: 'ionity',
+    label: 'IONITY (prezzi per l\'Italia dal sito ionity.eu)',
+    async run(t) {
+      const x = parseIonity(await getText(IONITY_URL, 'RF_IONITY_HTML'));
+      if (!x) throw new Error('formato della pagina cambiato, prezzi lasciati invariati');
+      console.log('  app ' + euro(x.go) + ', carta ' + euro(x.direct) + ', Power da ' + euro(Math.min(...x.power)) + ', Motion da ' + euro(Math.min(...x.motion)) + ' €/kWh' + (x.idleFee ? '; sosta ' + euro(x.idleFee.perMin) + ' €/min dopo ' + x.idleFee.after + ' min' : ''));
+      return applyIonity(t, x);
+    },
+  },
 ];
 
 // ---------------------------------------------------------------- controlli finali
@@ -220,6 +292,7 @@ function validate(t) {
     for (const k of ['ac', 'dc', 'hpc']) {
       const v = op[k];
       if (v != null && !(typeof v === 'number' && v > 0.1 && v < 2)) throw new Error('prezzo strano: ' + op.key + ' ' + k + ' = ' + v);
+      if (op.idleFee && !(op.idleFee.perMin > 0 && op.idleFee.perMin < 2)) throw new Error('tariffa di sosta strana: ' + op.key);
       for (const o of (op.offers && op.offers[k]) || []) {
         if (!(typeof o.p === 'number' && o.p > 0.1 && o.p < 2.5)) throw new Error('offerta strana: ' + op.key + ' ' + k + ' ' + o.a + ' = ' + o.p);
       }

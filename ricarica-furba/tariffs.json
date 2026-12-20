@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-20",
  "note": "Prezzi indicativi IVA inclusa. Il prezzo reale cambia per colonnina, orario e app usata: controllalo sempre nell'app prima di avviare la ricarica.",
  "sources": [
   "Enel On Your Way – tariffe e abbonamenti dal sito enel.it (consultato il 7 dicembre 2026)",
@@ -1508,12 +1508,12 @@
     "ionity"
    ],
    "ac": null,
-   "dc": 0.85,
-   "hpc": 0.87,
+   "dc": 0.8,
+   "hpc": 0.8,
    "own": {
     "hpc": [
      0.8,
-     0.87
+     0.85
     ]
    },
    "offers": {
@@ -1556,8 +1556,15 @@
      }
     ]
    },
-   "subs": "Abbonamenti IONITY: 0,48 €/kWh con 11,99 € al mese oppure 0,60 €/kWh con 5,99 € al mese.",
-   "appId": "ionity"
+   "subs": "IONITY senza abbonamento: 0,80 €/kWh con l'app, 0,85 €/kWh pagando con la carta alla colonnina. Abbonamenti: Power da 0,48 €/kWh (11,99 €/mese o 99,99 €/anno), Motion da 0,60 €/kWh (5,99 €/mese o 49,99 €/anno).",
+   "appId": "ionity",
+   "idleFee": {
+    "perMin": 0.1,
+    "after": 60,
+    "from": 6,
+    "to": 22,
+    "max": 50
+   }
   },
   {
    "key": "iplanet",
@@ -2994,8 +3001,9 @@
  "pricesFrom": {
   "enel": "2026-12-07",
   "adiconsum": "2026-10",
-  "enel_altri": "2026-12-01"
+  "enel_altri": "2026-12-01",
+  "ionity": "2026-12-20"
  },
  "schema": 2,
- "rev": 1
+ "rev": 2
 }
