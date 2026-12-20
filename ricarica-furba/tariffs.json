@@ -4,7 +4,8 @@
  "sources": [
   "Enel On Your Way – tariffe e abbonamenti dal sito enel.it (consultato il 7 dicembre 2026)",
   "Osservatorio prezzi delle tariffe di ricarica Adiconsum/TariffEV, tabelle di ottobre 2026 (prezzi app del gestore e migliori app italiane e straniere per rete)",
-  "Iper La grande i: 0,55 €/kWh (0,49 con Carta Vantaggi) – Missionline, febbraio 2026"
+  "Iper La grande i: 0,55 €/kWh (0,49 con Carta Vantaggi) – Missionline, febbraio 2026",
+  "IONITY – prezzi per l'Italia dal sito ionity.eu, controllati ogni giorno (app, pagamento con carta, abbonamenti e tariffa di sosta)"
  ],
  "averages": {
   "ac": 0.64,
@@ -3005,5 +3006,5 @@
   "ionity": "2026-12-20"
  },
  "schema": 2,
- "rev": 2
+ "rev": 3
 }

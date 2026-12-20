@@ -240,6 +240,10 @@ function applyIonity(t, x) {
     'Motion da ' + euro(Math.min(...x.motion)) + ' €/kWh (' + euro(x.motionMonth) + ' €/mese o ' + euro(x.motionYear) + ' €/anno).';
   changed = put(op, 'subs', subs) || changed;
   if (x.idleFee) changed = put(op, 'idleFee', x.idleFee) || changed;
+  if (Array.isArray(t.sources) && !t.sources.some(l => /ionity\.eu/i.test(l))) {
+    t.sources.push('IONITY – prezzi per l\'Italia dal sito ionity.eu, controllati ogni giorno (app, pagamento con carta, abbonamenti e tariffa di sosta)');
+    changed = true;
+  }
   return changed;
 }
 
