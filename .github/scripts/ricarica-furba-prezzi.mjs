@@ -240,6 +240,16 @@ function applyIonity(t, x) {
     'Motion da ' + euro(Math.min(...x.motion)) + ' €/kWh (' + euro(x.motionMonth) + ' €/mese o ' + euro(x.motionYear) + ' €/anno).';
   changed = put(op, 'subs', subs) || changed;
   if (x.idleFee) changed = put(op, 'idleFee', x.idleFee) || changed;
+  // abbonamenti nel confronto delle tariffe (prezzo al kWh più basso, canone mensile)
+  for (const [key, list, fee] of [['ionity_power', x.power, x.powerMonth], ['ionity_motion', x.motion, x.motionMonth]]) {
+    const plan = (t.plans || []).find(p => p.key === key);
+    if (!plan || !list.length || !(fee > 0)) continue;
+    const kwh = Math.min(...list);
+    changed = put(plan, 'fee', fee) || changed;
+    changed = put(plan, 'prices', Object.assign({}, plan.prices, { hpc: kwh })) || changed;
+    changed = put(plan, 'name', 'IONITY – abbonamento ' + euro(fee) + ' €') || changed;
+    changed = put(plan, 'desc', euro(kwh) + ' €/kWh sulle colonnine IONITY.') || changed;
+  }
   if (Array.isArray(t.sources) && !t.sources.some(l => /ionity\.eu/i.test(l))) {
     t.sources.push('IONITY – prezzi per l\'Italia dal sito ionity.eu, controllati ogni giorno (app, pagamento con carta, abbonamenti e tariffa di sosta)');
     changed = true;
