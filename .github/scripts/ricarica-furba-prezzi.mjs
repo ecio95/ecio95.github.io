@@ -296,6 +296,115 @@ const READERS = [
   },
 ];
 
+// ---------------------------------------------------------------- promozioni e codici sconto
+// promos.json = promos-curated.json (scritte a mano, con fonte e scadenza) + codici letti dal sito Electra.
+// Le scadute spariscono da sole; il file cambia (con "updated" e "rev") solo se cambia l'elenco.
+const PROMOS = process.env.RF_PROMOS || path.join(path.dirname(FILE), 'promos.json');
+const CURATED = process.env.RF_PROMOS_CURATED || path.join(path.dirname(FILE), 'promos-curated.json');
+const ELECTRA_PROMO_URL = 'https://www.go-electra.com/it/promo-codes/';
+const CODE_RX = /^[A-Z0-9]{3,16}$/;
+
+/** testo della pagina riga per riga (ogni tag va a capo) */
+function textLines(html) {
+  return String(html || '')
+    .replace(/<script[\s\S]*?<\/script>/gi, '\n').replace(/<style[\s\S]*?<\/style>/gi, '\n')
+    .replace(/<[^>]+>/g, '\n').replace(/&nbsp;|&#160;/g, ' ').replace(/&#x27;|&#39;|&rsquo;/g, "'")
+    .replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&')
+    .split('\n').map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
+/** "fino al 31 dicembre" -> AAAA-MM-GG (anno in corso, o il prossimo se la data è passata da più di 2 mesi) */
+function untilDate(txt, day) {
+  const m = /fino al?l?'?\s*(\d{1,2})\s+([a-zà]+)(?:\s+(\d{4}))?/i.exec(txt || '');
+  if (!m || !MONTHS[m[2].toLowerCase()]) return null;
+  const y = m[3] ? Number(m[3]) : Number(day.slice(0, 4));
+  let iso = y + '-' + String(MONTHS[m[2].toLowerCase()]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0');
+  if (!m[3] && Date.parse(iso) < Date.parse(day) - 60 * 86400000) iso = (y + 1) + iso.slice(4);
+  return iso;
+}
+
+/** codici dalla pagina Electra: elenco "Codici promozionali attuali" e l'offerta in evidenza in cima */
+function parseElectraPromos(html, day) {
+  const L = textLines(html);
+  const codes = [];
+  const i0 = L.findIndex(l => /^Codici promozionali attuali$/i.test(l));
+  if (i0 >= 0) {
+    for (let i = i0 + 1; i < L.length - 1 && !/^Domande frequenti$/i.test(L[i]); i++) {
+      if (CODE_RX.test(L[i]) && !CODE_RX.test(L[i + 1]) && L[i + 1].length >= 10 && L[i + 1].length <= 240) {
+        codes.push({ code: L[i], desc: L[i + 1] });
+        i++;
+      }
+    }
+  }
+  let banner = null;
+  for (let i = 0; i < Math.min(L.length - 1, 40); i++) {
+    if (/con il codice$/i.test(L[i]) && CODE_RX.test(L[i + 1])) {
+      const tail = L[i + 2] || '';
+      banner = { title: L[i].replace(/\s*con il codice$/i, ''), code: L[i + 1], to: /fino al/i.test(tail) ? untilDate(tail, day) : null };
+      break;
+    }
+  }
+  return { codes, banner };
+}
+
+function electraPromos(x) {
+  const first = s => (String(s).match(/^[^.!?]+[.!?]?/) || [String(s)])[0].trim();
+  const list = [];
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  if (x.banner) {
+    list.push({ id: 'electra-' + x.banner.code.toLowerCase(), op: 'Electra', kind: 'codice', title: cap(x.banner.title), code: x.banner.code,
+      text: "Si usa nell'app Electra (non con tessere o app di altri). L'abbonamento Electra+ fa pagare meno al kWh alle stazioni Electra.",
+      to: x.banner.to || undefined, url: ELECTRA_PROMO_URL, src: 'sito Electra' });
+  }
+  for (const c of x.codes) {
+    if (list.some(p => p.code === c.code)) continue;
+    const t = first(c.desc);
+    const rest = c.desc.slice(t.length).trim();
+    list.push({ id: 'electra-' + c.code.toLowerCase(), op: 'Electra', kind: 'codice', title: t.replace(/[.!]$/, ''), code: c.code,
+      text: (rest ? rest + ' ' : '') + (/app Electra/i.test(rest) ? 'Non vale con tessere o app di altri.' : "Solo nell'app Electra, non con tessere o app di altri."),
+      url: ELECTRA_PROMO_URL, src: 'sito Electra, codici promozionali' });
+  }
+  return list;
+}
+
+function validatePromo(p) {
+  if (!p.id || !p.title || p.title.length > 140) throw new Error('promozione senza titolo o troppo lunga: ' + (p.id || '?'));
+  if (!/^https:\/\//.test(p.url || '')) throw new Error('promozione senza link: ' + p.id);
+  if (p.code && !CODE_RX.test(p.code)) throw new Error('codice strano: ' + p.code);
+  if (p.to && !/^\d{4}-\d{2}-\d{2}$/.test(p.to)) throw new Error('scadenza strana: ' + p.id);
+  if (!['codice', 'offerta', 'incentivo'].includes(p.kind)) throw new Error('tipo strano: ' + p.id);
+}
+
+/** aggiorna promos.json; ritorna 'aggiornato' o 'ok' (se la pagina Electra non risponde tiene i codici di prima) */
+async function updatePromos(day) {
+  const old = fs.existsSync(PROMOS) ? JSON.parse(fs.readFileSync(PROMOS, 'utf8')) : { schema: 1, updated: '', rev: 0, promos: [] };
+  const curated = fs.existsSync(CURATED) ? JSON.parse(fs.readFileSync(CURATED, 'utf8')) : [];
+  let electra, err = null;
+  try {
+    const x = parseElectraPromos(await getText(ELECTRA_PROMO_URL, 'RF_ELECTRA_HTML'), day);
+    if (!x.codes.length && !x.banner) throw new Error('codici non trovati nella pagina Electra (formato cambiato?)');
+    electra = electraPromos(x);
+    console.log('  Electra: ' + electra.map(p => p.code + (p.to ? ' fino al ' + p.to : '')).join(', '));
+  } catch (e) {
+    err = e;
+    electra = (old.promos || []).filter(p => String(p.id).startsWith('electra-'));
+  }
+  const byId = new Map();
+  for (const p of [...curated, ...electra]) if (!byId.has(p.id)) byId.set(p.id, Object.assign({}, p));
+  const since = new Map((old.promos || []).map(p => [p.id, p.since]));
+  const promos = [...byId.values()]
+    .filter(p => !p.to || p.to >= day)
+    .map(p => { p.since = p.since || since.get(p.id) || day; validatePromo(p); return p; })
+    .sort((a, b) => (a.to || '9999').localeCompare(b.to || '9999') || a.id.localeCompare(b.id));
+  const changed = !same(promos, old.promos || []);
+  if (changed) {
+    const rev = old.updated === day ? (old.rev || 0) + 1 : 1;
+    fs.writeFileSync(PROMOS, JSON.stringify({ schema: 1, updated: day, rev, note: 'Promozioni, codici sconto e incentivi per la ricarica (Ricarica Furba). Solo da siti ufficiali o comunicati: controllare sempre le condizioni.', promos }, null, 1) + '\n');
+  }
+  if (err) throw new Error((err.message || String(err)) + (changed ? ' (elenco comunque aggiornato)' : ''));
+  return changed ? 'aggiornato' : 'ok';
+}
+
 // ---------------------------------------------------------------- controlli finali
 function validate(t) {
   if (t.schema !== 2) throw new Error('schema diverso da 2');
@@ -337,6 +446,13 @@ async function main() {
   if (pricesChanged) { t.updated = day; t.rev = (t.rev || 0) + 1; }
   validate(t);
   if (pricesChanged) fs.writeFileSync(FILE, JSON.stringify(t, null, 1) + '\n');
+
+  try {
+    sources.promozioni = await updatePromos(day);
+  } catch (e) {
+    sources.promozioni = 'errore: ' + (e && e.message ? e.message : String(e));
+  }
+  console.log('Promozioni e codici sconto: ' + sources.promozioni);
 
   // scritto ogni giorno: fa vedere che il controllo è girato e tiene attivo il repository
   fs.writeFileSync(STATUS, JSON.stringify({ checked: day, updated: t.updated, sources }, null, 1) + '\n');

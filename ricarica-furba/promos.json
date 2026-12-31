@@ -1,0 +1,74 @@
+{
+ "schema": 1,
+ "updated": "2026-12-31",
+ "rev": 2,
+ "note": "Promozioni, codici sconto e incentivi per la ricarica (Ricarica Furba). Solo da siti ufficiali o comunicati: controllare sempre le condizioni.",
+ "promos": [
+  {
+   "id": "electra-xmas26",
+   "op": "Electra",
+   "kind": "codice",
+   "title": "2 mesi di Electra+ gratis",
+   "code": "XMAS26",
+   "text": "Si usa nell'app Electra (non con tessere o app di altri). L'abbonamento Electra+ fa pagare meno al kWh alle stazioni Electra.",
+   "to": "2026-12-31",
+   "url": "https://www.go-electra.com/it/promo-codes/",
+   "src": "sito Electra",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "bonus-colonnine-2026",
+   "op": "MIMIT (piattaforma Invitalia)",
+   "kind": "incentivo",
+   "title": "Bonus colonnine domestiche: rimborso dell'80% della wallbox",
+   "text": "Contributo pari all'80% di acquisto e posa di wallbox o colonnine installate a casa tra il 26 giugno e il 31 dicembre 2026: fino a 1.500 € per persona, fino a 8.000 € per le parti comuni dei condomini. Domanda online sulla piattaforma Invitalia entro le 12 del 31 gennaio 2027, salvo esaurimento dei fondi.",
+   "to": "2027-01-31",
+   "url": "https://www.qualenergia.it/articoli/bonus-colonnine-riapre-sportello-chiedere-contributi/",
+   "src": "decreto MIMIT del 7 dicembre 2026 (QualEnergia)",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "electra-plus2",
+   "op": "Electra",
+   "kind": "codice",
+   "title": "Il tuo primo mese di Electra+ gratis",
+   "code": "PLUS2",
+   "text": "Inserisci il codice al momento dell'abbonamento a Electra+. Solo nell'app Electra, non con tessere o app di altri.",
+   "url": "https://www.go-electra.com/it/promo-codes/",
+   "src": "sito Electra, codici promozionali",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "electra-welcome50",
+   "op": "Electra",
+   "kind": "codice",
+   "title": "50% di sconto sulla tua prima ricarica",
+   "code": "WELCOME50",
+   "text": "Aggiungi il codice nell'app Electra. Non vale con tessere o app di altri.",
+   "url": "https://www.go-electra.com/it/promo-codes/",
+   "src": "sito Electra, codici promozionali",
+   "since": "2026-12-31"
+  },
+  {
+   "id": "enel-stellantis-047",
+   "op": "Enel On Your Way",
+   "kind": "offerta",
+   "title": "Auto Stellantis: ricarica a 0,47 €/kWh sulla rete Enel",
+   "text": "Per chi ha comprato un'elettrica del gruppo Stellantis (alcuni modelli): abbonamento da 4,99 € al mese nell'app Enel On Your Way per ricaricare a 0,47 €/kWh sui punti di ricarica della rete interoperabile Enel, rinnovabile di mese in mese per al massimo 12 mesi.",
+   "brands": [
+    "fiat",
+    "abarth",
+    "peugeot",
+    "citro",
+    "opel",
+    "jeep",
+    "alfa",
+    "lancia",
+    "ds"
+   ],
+   "url": "https://www.avvenire.it/economia/motori/enel-e-stellantis-la-ricarica-pubblica-per-auto-elettriche-ora-costa-meno_116741",
+   "src": "accordo Enel–Stellantis, dicembre 2026 (Avvenire)",
+   "since": "2026-12-31"
+  }
+ ]
+}

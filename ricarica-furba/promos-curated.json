@@ -1,0 +1,22 @@
+[
+ {
+  "id": "bonus-colonnine-2026",
+  "op": "MIMIT (piattaforma Invitalia)",
+  "kind": "incentivo",
+  "title": "Bonus colonnine domestiche: rimborso dell'80% della wallbox",
+  "text": "Contributo pari all'80% di acquisto e posa di wallbox o colonnine installate a casa tra il 26 giugno e il 31 dicembre 2026: fino a 1.500 € per persona, fino a 8.000 € per le parti comuni dei condomini. Domanda online sulla piattaforma Invitalia entro le 12 del 31 gennaio 2027, salvo esaurimento dei fondi.",
+  "to": "2027-01-31",
+  "url": "https://www.qualenergia.it/articoli/bonus-colonnine-riapre-sportello-chiedere-contributi/",
+  "src": "decreto MIMIT del 7 dicembre 2026 (QualEnergia)"
+ },
+ {
+  "id": "enel-stellantis-047",
+  "op": "Enel On Your Way",
+  "kind": "offerta",
+  "title": "Auto Stellantis: ricarica a 0,47 €/kWh sulla rete Enel",
+  "text": "Per chi ha comprato un'elettrica del gruppo Stellantis (alcuni modelli): abbonamento da 4,99 € al mese nell'app Enel On Your Way per ricaricare a 0,47 €/kWh sui punti di ricarica della rete interoperabile Enel, rinnovabile di mese in mese per al massimo 12 mesi.",
+  "brands": ["fiat", "abarth", "peugeot", "citro", "opel", "jeep", "alfa", "lancia", "ds"],
+  "url": "https://www.avvenire.it/economia/motori/enel-e-stellantis-la-ricarica-pubblica-per-auto-elettriche-ora-costa-meno_116741",
+  "src": "accordo Enel–Stellantis, dicembre 2026 (Avvenire)"
+ }
+]
