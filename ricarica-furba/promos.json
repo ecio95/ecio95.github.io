@@ -1,21 +1,9 @@
 {
  "schema": 1,
- "updated": "2026-12-31",
- "rev": 2,
+ "updated": "2027-01-01",
+ "rev": 1,
  "note": "Promozioni, codici sconto e incentivi per la ricarica (Ricarica Furba). Solo da siti ufficiali o comunicati: controllare sempre le condizioni.",
  "promos": [
-  {
-   "id": "electra-xmas26",
-   "op": "Electra",
-   "kind": "codice",
-   "title": "2 mesi di Electra+ gratis",
-   "code": "XMAS26",
-   "text": "Si usa nell'app Electra (non con tessere o app di altri). L'abbonamento Electra+ fa pagare meno al kWh alle stazioni Electra.",
-   "to": "2026-12-31",
-   "url": "https://www.go-electra.com/it/promo-codes/",
-   "src": "sito Electra",
-   "since": "2026-12-31"
-  },
   {
    "id": "bonus-colonnine-2026",
    "op": "MIMIT (piattaforma Invitalia)",

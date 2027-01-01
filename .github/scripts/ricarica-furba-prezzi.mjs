@@ -317,10 +317,18 @@ function textLines(html) {
 function untilDate(txt, day) {
   const m = /fino al?l?'?\s*(\d{1,2})\s+([a-zà]+)(?:\s+(\d{4}))?/i.exec(txt || '');
   if (!m || !MONTHS[m[2].toLowerCase()]) return null;
-  const y = m[3] ? Number(m[3]) : Number(day.slice(0, 4));
-  let iso = y + '-' + String(MONTHS[m[2].toLowerCase()]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0');
-  if (!m[3] && Date.parse(iso) < Date.parse(day) - 60 * 86400000) iso = (y + 1) + iso.slice(4);
-  return iso;
+  const md = '-' + String(MONTHS[m[2].toLowerCase()]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0');
+  if (m[3]) return m[3] + md;
+  // senza anno: la data più vicina a oggi (il 1° gennaio «fino al 31 dicembre» è ieri, non tra un anno;
+  // a dicembre «fino al 15 gennaio» è il mese dopo); a pari distanza vince quella futura
+  const y = Number(day.slice(0, 4)), t = Date.parse(day);
+  let best = null;
+  for (const yy of [y - 1, y, y + 1]) {
+    const iso = yy + md, d = Date.parse(iso) - t;
+    if (isNaN(d)) continue;
+    if (!best || Math.abs(d) < Math.abs(best.d) || (Math.abs(d) === Math.abs(best.d) && d > 0)) best = { iso, d };
+  }
+  return best ? best.iso : null;
 }
 
 /** codici dalla pagina Electra: elenco "Codici promozionali attuali" e l'offerta in evidenza in cima */
